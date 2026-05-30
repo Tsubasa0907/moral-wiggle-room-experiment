@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Moral Wiggle Room 实验复现原型</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="control-panel" aria-label="研究者控制台">
+        <div class="brand-block">
+          <span class="brand-mark">MWR</span>
+          <div>
+            <h1>Moral Wiggle Room</h1>
+            <p>Dana, Weber & Kuang 复现实验原型</p>
+          </div>
+        </div>
+
+        <form id="setup-form" class="setup-form">
+          <label>
+            <span data-setup-label="participantId">被试编号</span>
+            <input id="participant-id" name="participantId" autocomplete="off" />
+          </label>
+
+          <label>
+            <span data-setup-label="sessionId">Session ID</span>
+            <input id="session-id" name="sessionId" autocomplete="off" />
+          </label>
+
+          <label>
+            <span data-setup-label="language">显示语言</span>
+            <select id="language-mode" name="languageMode">
+              <option value="zh">中文</option>
+              <option value="ja">日本語</option>
+              <option value="both">中日双语 / 日中併記</option>
+            </select>
+          </label>
+
+          <label>
+            <span data-setup-label="treatment">Treatment</span>
+            <select id="treatment" name="treatment">
+              <option value="random">随机分配</option>
+              <option value="baseline">Baseline</option>
+              <option value="hidden">Hidden information</option>
+              <option value="multiple">Multiple dictator</option>
+              <option value="deniability">Plausible deniability</option>
+            </select>
+          </label>
+
+          <label>
+            <span data-setup-label="role">角色</span>
+            <select id="role-mode" name="roleMode">
+              <option value="auto" data-setup-option="role.auto">自动分配</option>
+              <option value="strategic" data-setup-option="role.strategic">Strategic player</option>
+              <option value="receiver" data-setup-option="role.receiver">Passive receiver</option>
+            </select>
+          </label>
+
+          <label>
+            <span data-setup-label="timing">时间设置</span>
+            <select id="timing-preset" name="timingPreset">
+              <option value="pilot" data-setup-option="timing.pilot">Pilot：5 秒考虑 + 10 秒截停</option>
+              <option value="original" data-setup-option="timing.original">Original：60 秒考虑 + 10 秒截停</option>
+              <option value="fast" data-setup-option="timing.fast">Fast：无等待 + 5 秒截停</option>
+            </select>
+          </label>
+
+          <label data-control="hidden-matrix">
+            <span data-setup-label="hiddenMatrix">Hidden 后台矩阵</span>
+            <select id="matrix-mode" name="matrixMode">
+              <option value="coin" data-setup-option="matrix.coin">硬币随机</option>
+              <option value="matrix1" data-setup-option="matrix.matrix1">Matrix 1：冲突利益</option>
+              <option value="matrix2" data-setup-option="matrix.matrix2">Matrix 2：利益一致</option>
+            </select>
+            <small class="field-hint" data-setup-label="hiddenHint">研究者/程序参数，不让被试选择。</small>
+          </label>
+
+          <button class="primary-action" type="submit" data-setup-label="start">开始实验</button>
+        </form>
+
+        <div class="data-tools">
+          <div class="data-stat">
+            <span id="record-count">0</span>
+            <small data-setup-label="localRecords">条本地记录</small>
+          </div>
+          <div class="tool-row">
+            <button id="view-records" type="button" data-setup-label="view">查看</button>
+            <button id="export-json" type="button">JSON</button>
+            <button id="export-csv" type="button">CSV</button>
+            <button id="clear-data" type="button" data-setup-label="clear">清空</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="experiment-stage">
+        <section id="screen" class="screen" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <script src="./src/engine.js"></script>
+    <script src="./src/app.js"></script>
+  </body>
+</html>
